@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>I Miss You Mehak</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#140014,#2b002b,#000);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.container{
+width:90%;
+max-width:400px;
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+box-shadow:0 0 30px rgba(255,0,140,0.4);
+animation:fade 1s ease;
+position:relative;
+}
+
+h1{
+font-size:32px;
+margin-bottom:15px;
+color:#ff7ad9;
+}
+
+p{
+font-size:18px;
+line-height:1.6;
+margin-bottom:25px;
+color:#ffe6f7;
+}
+
+button{
+padding:14px 28px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ff0080,#ff4dc4);
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:0.4s;
+box-shadow:0 0 15px rgba(255,0,128,0.6);
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.heart{
+position:absolute;
+font-size:22px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0);
+opacity:0;
+}
+50%{
+opacity:1;
+}
+100%{
+transform:translateY(-120px) scale(1.5);
+opacity:0;
+}
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:scale(0.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="title">Hey Mehak ❤️</h1>
+
+<p id="text">
+Luqman is missing you badly 💔  
+Your silence feels heavier than usual tonight 🥺
+</p>
+
+<button onclick="nextStep()">Click Here</button>
+
+</div>
+
+<script>
+
+let step = 0;
+
+function nextStep(){
+
+step++;
+
+if(step==1){
+document.getElementById("title").innerHTML="Still Curious? 🥺";
+document.getElementById("text").innerHTML=
+"Luqman keeps checking the phone again and again hoping you come online 💞";
+}
+
+else if(step==2){
+document.getElementById("title").innerHTML="One More Click 💔";
+document.getElementById("text").innerHTML=
+"He smiles while remembering your talks then suddenly gets quiet because you're not here 🥺";
+}
+
+else if(step==3){
+document.getElementById("title").innerHTML="Mehak 🌸";
+document.getElementById("text").innerHTML=
+"Your absence feels louder than everyone's presence ❤️";
+}
+
+else if(step==4){
+document.getElementById("title").innerHTML="Truth Time ❤️";
+document.getElementById("text").innerHTML=
+"I MISS YOU SO MUCH MEHAK 🥺<br><br>I LOVE YOU TOO MUCH 💖";
+}
+
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+</body>
+</html>
